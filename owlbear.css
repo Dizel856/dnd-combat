@@ -1,1 +1,10 @@
 .owlbear main{display:block;min-height:0}.owlbear .scene{display:none}.owlbear .panel{border:0;width:100%;min-height:0;max-height:none}.owlbear .roster{max-height:calc(100vh - 220px);min-height:180px;overflow:auto}.owlbear .top{height:auto;padding:10px 12px;flex-wrap:wrap}.owlbear #view,.owlbear #reset{display:none!important}.owlbear .top .top-right{flex:1;justify-content:flex-end}.owlbear .top .brand small{display:none}.owlbear #connection{padding:7px 12px;background:#263829;color:#d0e4cb;font-size:11px}.owlbear #connection.blocking{padding:24px;color:#f5d0a0;background:#302b24;font-size:14px}.owlbear.blocked main,.owlbear.blocked .top{display:none}.owlbear.saving main,.owlbear.saving .top{pointer-events:none;opacity:.7}.owlbear .banner{display:none}.owlbear #add-obr{font-size:12px}.owlbear.player #add-obr{display:none}
+
+.owlbear .top{padding:12px 14px;background:#1b1e23;border-bottom:1px solid #383d44}
+.owlbear #connection{background:#24352c;color:#c7dfcd;padding:6px 14px}
+.owlbear .roster{padding:9px 12px 16px;scrollbar-width:thin;scrollbar-color:#555d65 #202329}
+.owlbear .combat-head{padding:14px}
+.owlbear .toolbar{padding:9px 12px}
+.owlbear .group{background:#302b25;border-color:#6b5739}
+.owlbear .panel-foot{font-size:10px;line-height:1.4}
+.owlbear.saving main,.owlbear.saving .top{opacity:1}
