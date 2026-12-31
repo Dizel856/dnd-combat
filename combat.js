@@ -25,7 +25,8 @@ function reconcile(s){if(!s.running)return null;const q=order(s);if(!q.length)re
 function roll(t,rng=Math.random){t.init=1+Math.floor(rng()*20)+t.mod;return t.init}
 function addEffect(t,key,remaining,label){if(!effects.some(e=>e[0]===key)&&key!=="custom")return;const existing=t.effects.find(e=>e.key===key&&(key!=="custom"||e.label===label));const r=remaining===null?null:clamp(n(remaining,1),1,99);if(existing)existing.remaining=r;else t.effects.push({id:uid(),key,remaining:r,label})}
 function damage(t,amount){let v=clamp(n(amount),0,9999);const absorbed=Math.min(t.temp||0,v);t.temp=(t.temp||0)-absorbed;if(!t.temp)t.tempRounds=null;set(t,"hp",t.hp-(v-absorbed));return {absorbed,damage:v-absorbed}} function heal(t,amount){const before=t.hp;set(t,"hp",t.hp+clamp(n(amount),0,9999));return t.hp-before} function health(t,player=false){const raw=clamp(t.hp/t.max,0,1);const value=player&&t.hidden?(raw===0?0:Math.ceil(raw*4)/4):raw;return {percent:value*100,color:raw===0?"dead":(player&&t.hidden?value:raw)<=.25?"low":(player&&t.hidden?value:raw)<=.5?"mid":"high",text:player&&t.hidden?Math.round(value*100)+"%":t.hp+" / "+t.max}}
-return {effects,uid,token,demo,migrate,order,find,set,start,end,next,reconcile,roll,addEffect,damage,heal,health}
+function armor(t,player=false){return player&&t.hidden?"—":String(t.ac)} function cueVolume(kind){return ({start:.20,round:.32,end:.32})[kind]??0}
+return {armor,cueVolume,effects,uid,token,demo,migrate,order,find,set,start,end,next,reconcile,roll,addEffect,damage,heal,health}
 });
 
 

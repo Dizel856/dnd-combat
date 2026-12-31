@@ -25,3 +25,11 @@ const migrated=C.migrate({version:2,tokens:[{team:"enemy",hidden:true,effects:[]
 const fs=require("node:fs"),path=require("node:path");
 for(const name of ["StartFIGHT.mp3","EndFIGHT.mp3","ChanceROUND.mp3"]){const b=fs.readFileSync(path.join(__dirname,"assets",name));assert(b.length>10000);assert(b.toString("ascii",0,3)==="ID3"||b[0]===255);console.log(name,b.length)}
 console.log("PASS: status groups, visual aura flags, neutral tokens, migration, MP3 files");
+assert.equal(C.armor({ac:17,hidden:true},true),"—");
+assert.equal(C.armor({ac:17,hidden:true},false),"17");
+assert.equal(C.armor({ac:17,hidden:false},true),"17");
+assert.equal(C.cueVolume("start"),.20);
+assert.equal(C.cueVolume("end"),.32);
+assert.equal(C.cueVolume("round"),.32);
+assert.equal(C.cueVolume("turn"),0);
+console.log("PASS: hidden AC, quieter audio, silent turns");

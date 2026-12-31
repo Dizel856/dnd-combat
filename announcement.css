@@ -1,0 +1,10 @@
+/* Independent transparent document: do not inherit the action panel's dark color scheme. */
+html,body{margin:0;width:100%;height:100%;background:transparent!important;color-scheme:normal!important;overflow:hidden;pointer-events:none}
+body{display:grid;place-items:center}
+.banner{box-sizing:border-box;width:100%;padding:12px;text-align:center;opacity:0;transform:scale(.76);transition:opacity .25s,transform .55s cubic-bezier(.19,.85,.26,1);color:#f6d78c}
+.banner.show{opacity:1;transform:scale(1)}
+.event-emblem{width:min(280px,55vw,65vh);aspect-ratio:1;margin:0 auto 8px;background:url("assets/emblems.png") 0 50%/300% 100%;filter:drop-shadow(0 4px 8px #000a) drop-shadow(0 0 20px #b58b4b77)}
+.event-emblem.end{background-position:50% 50%}
+.event-title{font:bold clamp(23px,7vw,47px) Georgia,serif;letter-spacing:2px;text-shadow:0 2px 3px #000,0 0 12px #000,0 0 24px #000}
+.banner.round .event-title{font-size:clamp(24px,7vw,44px)}
+@media(prefers-reduced-motion:reduce){.banner{transition:none}}
