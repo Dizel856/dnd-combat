@@ -14,7 +14,7 @@ token("Гоблин",{hidden:true,max:12,hp:3,ac:13,init:8,mod:2,x:75,y:65,effec
 token("Страж",{max:22,hp:22,ac:16,x:48,y:78})
 ]}}
 function migrate(s){if(!s||![2,3].includes(s.version)||!Array.isArray(s.tokens))return null;s.version=3;for(const t of s.tokens){delete t.team;t.hidden=!!t.hidden;t.effects=Array.isArray(t.effects)?t.effects:[];}return s}
-const order=s=>s.tokens.filter(t=>t.init!==null&&Number.isFinite(t.init)).sort((a,b)=>b.init-a.init||b.mod-a.mod||s.tokens.indexOf(a)-s.tokens.indexOf(b));
+const order=s=>s.tokens.filter(t=>t.init!==null&&Number.isFinite(t.init)).sort((a,b)=>b.init-a.init||b.mod-a.mod);
 const find=(s,id)=>s.tokens.find(t=>t.id===id);
 function set(t,k,v){if(k==="max"){t.max=clamp(n(v,1),1,9999);t.hp=clamp(t.hp,0,t.max)}else if(k==="hp")t.hp=clamp(n(v),0,t.max);else if(k==="temp"){t.temp=clamp(n(v),0,9999);if(t.temp===0)t.tempRounds=null}else if(k==="tempRounds"){t.tempRounds=v===""||v===null?null:clamp(n(v,1),1,99);if(!t.temp)t.tempRounds=null}else if(k==="ac")t.ac=clamp(n(v),0,99);else if(k==="init")t.init=v===""||v===null?null:clamp(n(v),-99,999);else if(k==="mod")t.mod=clamp(n(v),-99,99);else if(k==="hidden")t.hidden=!!v;else if(k==="name")t.name=String(v).trim().slice(0,80)||"Без имени";}
 function tick(s){for(const t of s.tokens.filter(t=>t.init!==null)){t.effects=t.effects.map(e=>({...e,remaining:e.remaining===null?null:e.remaining-1})).filter(e=>e.remaining===null||e.remaining>0);if(t.tempRounds!==null&&t.tempRounds!==undefined){t.tempRounds--;if(t.tempRounds<=0){t.temp=0;t.tempRounds=null}}}}

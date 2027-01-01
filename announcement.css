@@ -8,3 +8,12 @@ body{display:grid;place-items:center}
 .event-title{font:bold clamp(23px,7vw,47px) Georgia,serif;letter-spacing:2px;text-shadow:0 2px 3px #000,0 0 12px #000,0 0 24px #000}
 .banner.round .event-title{font-size:clamp(24px,7vw,44px)}
 @media(prefers-reduced-motion:reduce){.banner{transition:none}}
+/* Independent transparent cinematic overlay. Fade before Owlbear closes the modal. */
+.banner{opacity:0;transform:translateY(10px) scale(.9);transition:none}
+.banner.show{animation:combat-enter .5s cubic-bezier(.2,.82,.24,1) both,combat-exit .38s ease-in 2.85s forwards}
+.banner.round.show{animation:combat-enter .34s cubic-bezier(.2,.82,.24,1) both,combat-exit .32s ease-in 1.65s forwards}
+.event-emblem{filter:drop-shadow(0 4px 10px #000a) drop-shadow(0 0 18px #b58b4b66)}
+.event-title{line-height:1.2;letter-spacing:clamp(1px,.4vw,2.5px)}
+@keyframes combat-enter{from{opacity:0;transform:translateY(10px) scale(.9)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes combat-exit{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(-5px) scale(.99)}}
+@media(prefers-reduced-motion:reduce){.banner.show,.banner.round.show{animation:none;opacity:1;transform:none}}

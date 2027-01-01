@@ -1,0 +1,10 @@
+const assert=require("node:assert/strict"),fs=require("node:fs"),vm=require("node:vm");
+const C=require("./combat.js"),M=require("./scene-model.cjs");
+const t=C.token("Test",{id:"x",hp:20,max:20,init:10});
+let items=[{id:"x",type:"IMAGE",layer:"CHARACTER",metadata:{[M.ITEM]:M.itemData(t)}}],meta={},writes=[],inFlight=0,maxInFlight=0;
+const toggles={add(){},remove(){},toggle(){}},status={classList:toggles};
+const OBR={onReady(){},scene:{items:{getItems:async()=>structuredClone(items),updateItems:async(ids,fn)=>{inFlight++;maxInFlight=Math.max(maxInFlight,inFlight);await Promise.resolve();fn(items);writes.push(items[0].metadata[M.ITEM].data.hp);inFlight--}},getMetadata:async()=>meta,setMetadata:async m=>Object.assign(meta,m),isReady:async()=>true},player:{getRole:async()=>"GM",getSelection:async()=>["x"]}};
+const context=vm.createContext({OBR,M,window:{Combat:C},document:{getElementById:()=>status,body:{classList:toggles}},structuredClone,localStorage:{getItem:()=>null},setTimeout:()=>1,clearTimeout(){},console});
+const source=fs.readFileSync("action-entry.js","utf8").replace(/^import .*;\r?\n/gm,"");
+vm.runInContext(source+"\nrole='GM';ready=true;baseline=M.readState(C,itemsForTest,{},[]);globalThis.saveTest=save;".replace("itemsForTest","initialItems"),Object.assign(context,{initialItems:structuredClone(items)}));
+(async()=>{const s=M.readState(C,items,{},[]);C.damage(s.tokens[0],5);const a=context.saveTest(s);C.damage(s.tokens[0],3);const b=context.saveTest(s);C.heal(s.tokens[0],2);const c=context.saveTest(s);await Promise.all([a,b,c]);assert.deepEqual(writes,[15,12,14]);assert.equal(maxInFlight,1);assert.equal(items[0].metadata[M.ITEM].data.hp,14);console.log("PASS: sequential rapid writes preserve every HP change and immutable snapshots")})().catch(e=>{console.error(e);process.exitCode=1});

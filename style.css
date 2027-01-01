@@ -49,3 +49,29 @@
 @keyframes burning-ring{to{box-shadow:0 0 9px 3px #ff9a36,0 0 19px 6px #e64b2488,inset 0 0 10px #ff9e4677}}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #d7b77b;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.map-token .effect-aura.fx-burning{animation:none}}
+/* v0.4.3 — calmer visual hierarchy and motion without layout jumps. */
+:root{--bg:#17191d;--panel:#202329;--line:#3a4048;--gold:#dfc18b;--muted:#aab2bc}
+.top,.owlbear .top{background:#1b1e23;border-bottom:1px solid #3a4048}
+button,input,select{transition:background-color .16s,border-color .16s,box-shadow .16s,color .16s}
+button:not(:disabled):active{filter:brightness(.91)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.primary{background:#d6b477;border-color:#e0c08d;box-shadow:0 2px 8px #0003}
+.primary:hover{background:#e6c68c}
+.row{transition:background-color .22s,border-color .22s,box-shadow .22s;box-shadow:none;border-color:#363d46}
+.row:hover{border-color:#515963}
+.row.active{border-color:#d6b477;box-shadow:inset 3px 0 #d6b477,0 1px 6px #0004}
+.round-box{padding:12px;min-height:58px}
+.round-number{font-variant-numeric:tabular-nums}
+.section-label{color:#aab2bc;letter-spacing:.09em}
+.row-stats input,.combat-quick input,.initiative input{font-variant-numeric:tabular-nums}
+.temp-inline{font-size:10px;white-space:nowrap;color:#aed4f0}
+.combat-quick .damage-btn,.combat-quick .heal-btn{font-weight:700}
+.iconbtn{min-height:27px}
+.chips .chip{min-height:24px}
+.chips .chip button{min-width:20px;min-height:20px}
+.mini-hp,.hpbar{box-shadow:inset 0 1px 3px #0005}
+.mini-hp i,.hpbar .fill{transition:width .46s cubic-bezier(.25,.1,.25,1),background-color .24s ease}
+.hpbar b,.shield span,.temp-badge{font-variant-numeric:tabular-nums}
+.map-token .active-tag{animation:active-tag-in .25s ease-out}
+@keyframes active-tag-in{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){button,input,select,.row,.mini-hp i,.hpbar .fill,.map-token .active-tag{transition:none!important;animation:none!important}}

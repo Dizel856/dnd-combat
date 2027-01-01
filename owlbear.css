@@ -8,3 +8,16 @@
 .owlbear .group{background:#302b25;border-color:#6b5739}
 .owlbear .panel-foot{font-size:10px;line-height:1.4}
 .owlbear.saving main,.owlbear.saving .top{opacity:1}
+/* Writes are queued; do not dim or freeze the entire popover. */
+.owlbear.saving main,.owlbear.saving .top{pointer-events:auto;opacity:1}
+.owlbear #connection{min-height:27px;transition:background-color .18s,color .18s}
+.owlbear.saving #connection{background:#393225;color:#edd3a0}
+.owlbear .roster{max-height:none;min-height:0;flex:1;overscroll-behavior:contain}
+.owlbear{height:100vh;overflow:hidden;display:flex;flex-direction:column}
+.owlbear main{min-height:0;flex:1;display:flex;overflow:hidden}
+.owlbear .panel{min-height:0;flex:1;overflow:hidden;position:static}
+.owlbear .combat-head,.owlbear .toolbar,.owlbear .group,.owlbear .panel-foot{flex-shrink:0}
+.owlbear .row-stats .mini-hp{min-width:64px}
+.owlbear .top-right button{min-height:32px}
+.owlbear .section-label{padding-top:12px}
+@media(max-height:550px){.owlbear .combat-head{padding:8px 12px}.owlbear .round-box{min-height:44px;padding:6px 10px;margin-bottom:6px}.owlbear .toolbar{padding:6px 12px}.owlbear .panel-foot{display:none}}
