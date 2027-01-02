@@ -75,3 +75,8 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .map-token .active-tag{animation:active-tag-in .25s ease-out}
 @keyframes active-tag-in{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
 @media (prefers-reduced-motion:reduce){button,input,select,.row,.mini-hp i,.hpbar .fill,.map-token .active-tag{transition:none!important;animation:none!important}}
+
+/* Cyan denotes map/group selection; gold remains reserved for the active turn. */
+.row.selected{outline:2px solid #78c8f0;outline-offset:1px;border-color:#69a8c8;background:#26343e;}
+.row.active.selected{background:#302f2b;border-color:#d6b477;box-shadow:inset 3px 0 #d6b477,0 1px 6px #0004;}
+.row.selected input[data-select]{accent-color:#78c8f0;}

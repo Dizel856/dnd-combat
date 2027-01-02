@@ -1,4 +1,4 @@
-# D&D Combat Tracker — v0.4.3 (Owlbear beta)
+# D&D Combat Tracker — v0.4.4 (Owlbear beta)
 
 ## Установка
 1. Скопируйте https://dizel856.github.io/dnd-combat/manifest.json
@@ -17,3 +17,6 @@
 
 ### Полировка v0.4.3
 Кадровая анимация ХП с возобновлением от текущей позиции; неизменные ID плашек и карточек, очередь сохранений, стабильный выбор группы, ауры в двойном разрешении и мягкое появление/исчезновение оповещений.
+
+### v0.4.4
+Selecting a token on the map reveals its card in the roster; blue selection and gold active-turn highlights are independent. Multiple selection remains supported. Repeated state updates do not navigate the roster.

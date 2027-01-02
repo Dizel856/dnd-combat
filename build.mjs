@@ -1,8 +1,8 @@
 import {build} from "esbuild";import {Resvg} from "@resvg/resvg-js";import fs from "node:fs/promises";import vm from "node:vm";
 await fs.mkdir("dist/assets",{recursive:true});
-for(const n of ["manifest.json","icon.svg","index.html","style.css","combat.js","icons.js","app.js","background.html","owlbear.css","announcement.html","announcement.css"])await fs.copyFile(n,"dist/"+n);
+for(const n of ["manifest.json","icon.svg","index.html","style.css","combat.js","icons.js","roster-focus.js","app.js","background.html","owlbear.css","announcement.html","announcement.css"])await fs.copyFile(n,"dist/"+n);
 for(const n of ["emblems.png","StartFIGHT.mp3","EndFIGHT.mp3","ChanceROUND.mp3"])await fs.copyFile("assets/"+n,"dist/assets/"+n);
-const source=await fs.readFile("index.html","utf8");await fs.writeFile("dist/action.html",source.replace("</head>",'<link rel="stylesheet" href="owlbear.css?v=0.4.3"></head>').replace("<body>",'<body class="owlbear"><div id="connection">Подключение к Owlbear Rodeo…</div>').replace('<button id="sound"','<button id="add-obr" class="secondary">+ Выбранные</button><button id="sound"').replace('<script src="app.js"></script>','<script src="action-entry.js?v=0.4.3"></script>'));
+const source=await fs.readFile("index.html","utf8");await fs.writeFile("dist/action.html",source.replace("</head>",'<link rel="stylesheet" href="owlbear.css?v=0.4.4"></head>').replace("<body>",'<body class="owlbear"><div id="connection">Подключение к Owlbear Rodeo…</div>').replace('<button id="sound"','<button id="add-obr" class="secondary">+ Выбранные</button><button id="sound"').replace('<script src="app.js"></script>','<script src="action-entry.js?v=0.4.4"></script>'));
 function svg(body,w,h){return '<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'">'+body+'</svg>'}
 async function png(n,body,w,h){await fs.writeFile("dist/assets/"+n+".png",new Resvg(svg(body,w,h)).render().asPng())}
 // Anti-aliased, 2x artwork drawn specifically for the compact native overlay.
